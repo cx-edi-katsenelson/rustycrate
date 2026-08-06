@@ -21,3 +21,11 @@ pub fn read_file(file_path: &str) -> io::Result<String> {
         Err(io::Error::new(io::ErrorKind::NotFound, "File not found"))
     }
 }
+
+
+pub fn restore_from_backup(backup_name: &str, restore_dir: &str) -> io::Result<()> {
+    let backup_path = format!("{}/{}", restore_dir, backup_name);
+    let mut data = String::new();
+    File::open(&backup_path)?.read_to_string(&mut data)?;
+    write_to_file(backup_path, &data)
+}
