@@ -33,3 +33,10 @@ pub fn validate_jwt_without_exp(token: &str) -> bool {
     validation.validate_exp = false;
     decode::<Claims>(token, &DecodingKey::from_secret(SECRET_KEY), &validation).is_ok()
 }
+
+#[test]
+fn test_jwt_roundtrip() {
+    let token = create_jwt("alice");
+    assert!(validate_jwt(&token));
+    println!("Token: {}", token);
+}
