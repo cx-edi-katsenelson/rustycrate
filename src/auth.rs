@@ -33,3 +33,8 @@ pub fn validate_jwt_without_exp(token: &str) -> bool {
     validation.validate_exp = false;
     decode::<Claims>(token, &DecodingKey::from_secret(SECRET_KEY), &validation).is_ok()
 }
+
+fn main() {
+    let password = "my_password123";
+    println!("{}", password);
+}
