@@ -21,3 +21,11 @@ pub fn read_file(file_path: &str) -> io::Result<String> {
         Err(io::Error::new(io::ErrorKind::NotFound, "File not found"))
     }
 }
+
+
+// Arbitrary file write vulnerability
+pub fn write_to_file(file_path: String, data: &str) -> io::Result<()> {
+    let mut file = File::create(file_path)?;
+    file.write_all(data.as_bytes())?;
+    Ok(())
+}
